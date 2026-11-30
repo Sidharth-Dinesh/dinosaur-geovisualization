@@ -41,7 +41,7 @@ button { cursor: pointer; }
 #geojson-map { display: block; width: 100%; height: clamp(250px, 42vw, 485px); }
 .country { fill: var(--land); stroke: #aaa58c; stroke-width: .7px; }
 .graticule, .boundary { fill: none; stroke: #98aa9f; stroke-width: .45px; pointer-events: none; }
-#geojson-map circle { fill-opacity: .84; stroke: #fffef8; stroke-width: .65px; cursor: help; }
+#geojson-map circle { fill-opacity: .84; stroke: #fffef8; stroke-width: .65px; }
 #geojson-map .circle-hover { fill-opacity: 1; stroke: #241f17; stroke-width: 1.4px; }
 aside { padding: 12px; border-left: 1px solid var(--line); }
 aside p { margin-top: 10px; }
