@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 309 dinosaur records by geography and geological period.">
+  <title>Dinosaur Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Load D3, the Patterson projection, and the bundled data before the atlas script. -->
+  <script src="https://d3js.org/d3.v7.min.js" defer></script>
+  <script src="https://d3js.org/d3-geo-projection.v4.min.js" defer></script>
+  <script src="data/map-data.js" defer></script>
+  <script src="js/map.js" defer></script>
+</head>
+<body>
+  <main class="atlas">
+    <header class="intro">
+      <h1>Dinosaur Atlas</h1>
+      <p>Explore dinosaur records from the Triassic, Jurassic, and Cretaceous.</p>
+    </header>
+    <section aria-label="Interactive dinosaur atlas">
+      <div class="map-heading">
+        <div>
+          <h2>Where the records are from</h2>
+          <p>Present-day country reference points</p>
+        </div>
+        <button id="presentation" type="button" aria-pressed="false">Focus view ↗</button>
+      </div>
+      <!-- The atlas script draws the world map and builds the group legend. -->
+      <div class="map-layout">
+        <div class="map-wrap">
+          <svg id="geojson-map" role="img" aria-label="World map of dinosaur records in the selected time window"></svg>
+        </div>
+        <aside>
+          <h2>Groups</h2>
+          <div id="legend"></div>
+          <p>Records from the same country can share a point. Hover over one to see a record.</p>
+        </aside>
+      </div>
+      <!-- The period menu and timeline brush filter the same set of records. -->
+      <div class="timeline-header">
+        <div>
+          <h2>Geological time</h2>
+          <p>Drag across the chart to select a range, or choose a period.</p>
+        </div>
+        <div class="timeline-tools">
+          <label for="period">Period</label>
+          <select id="period"><option value="">All periods</option></select>
+          <button id="reset" type="button">Reset</button>
+        </div>
+      </div>
+      <!-- Announce the active time range and record count after each filter change. -->
+      <div class="range-summary" aria-live="polite">
+        <strong id="selected-range">All time periods</strong>
+        <span id="record-count">Loading records…</span>
+      </div>
+      <div id="timeline-container" aria-label="Record counts by age. Drag to select a time interval."></div>
+      <p class="timeline-footer">Age in millions of years ago</p>
+    </section>
+    <p id="load-error" role="alert" hidden>Unable to load the map. Check your connection to the D3 libraries and reload.</p>
+  </main>
+</body>
+</html>

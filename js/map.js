@@ -1,7 +1,13 @@
-// Refresh requirements to clear and reload
+// Link the map and timeline after the page and the D3 scripts load.
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Get a reference to the SVG and its height/width
+    if (!window.d3 || !window.d3.geoPatterson) {
+        document.getElementById("load-error").hidden = false;
+        document.getElementById("record-count").textContent = "Visualization unavailable";
+        return;
+    }
+
+    // Measure the map again when the page layout changes.
     var geoJsonSvg = d3.select("#geojson-map");
     var geoJsonWidth = geoJsonSvg.node().clientWidth;
     var geoJsonHeight = geoJsonSvg.node().clientHeight;
@@ -35,7 +41,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     var timelineScale, timelineBrush, brushGroup;
     var selectedYears = null;
+    const period = document.getElementById("period");
+    period.addEventListener("change", function () {
+        selectedYears = null;
+        if (brushGroup) brushGroup.call(timelineBrush.move, null);
+    });
     document.getElementById("reset").addEventListener("click", function () {
+        period.value = "";
         if (brushGroup) brushGroup.call(timelineBrush.move, null);
     });
     document.getElementById("presentation").addEventListener("click", function () {
@@ -53,11 +65,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     var resizeTimer;
     window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120); });
-    // Loading two files here using Promise, and waiting until both files 
-    // are loaded before executing the anonymous function.
+    // The generator wraps the two data files so the browser can open this map from disk.
     Promise.all([Promise.resolve(window.ATLAS_WORLD), Promise.resolve(d3.csvParse(window.ATLAS_CSV))]).then(data => {
         worldData = data[0];
         countryData = data[1];
+        const periods = Array.from(new Set(countryData.map(record => record.period_name)));
+        periods.sort((left, right) =>
+            +countryData.find(record => record.period_name === right).period_start -
+            +countryData.find(record => record.period_name === left).period_start
+        );
+        for (const name of periods) period.add(new Option(name, name));
 
         // once the data is loaded, draw the map
         updateMap();
@@ -77,8 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .fitSize([geoJsonWidth - 75, geoJsonHeight - 75], worldData)
             .translate([geoJsonWidth / 2, geoJsonHeight / 2]);
 
-        // this is similar to a d3.line() generator, except now we are drawing
-        // the outline of each geojson shape according to the given map projection
+        // Convert country coordinates to SVG paths.
         const geoPath = d3.geoPath().projection(projection);
 
         // We'll use joins to either
@@ -177,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .range([0, width]);
 
         var y = d3.scaleLinear()
-            .domain(d3.extent(dataForTimeline.map(function(d) { return d.TOT; })))
+            .domain([0, d3.max(dataForTimeline, function(d) { return d.TOT; })])
             .range([height, 0]);
         
         var xAxis = d3.axisBottom(x);
@@ -216,13 +232,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function brushed(event) {
         var sel = event.selection;
+        if (event.sourceEvent) period.value = "";
         selectedYears = sel ? sel.map(timelineScale.invert) : null;
         var filteredData = selectedYears ? countryData.filter(function (d) {
-            return d.period_year >= Math.ceil(selectedYears[0]) && d.period_year <= Math.ceil(selectedYears[1]);
-        }) : countryData;
+            return d.period_year >= Math.ceil(selectedYears[0]) && d.period_year <= Math.floor(selectedYears[1]);
+        }) : countryData.filter(record => !period.value || record.period_name === period.value);
         document.getElementById("selected-range").textContent = selectedYears
-            ? Math.ceil(selectedYears[0]) + "–" + Math.ceil(selectedYears[1]) + " million years ago"
-            : "All time periods";
+            ? Math.round(selectedYears[0]) + "–" + Math.round(selectedYears[1]) + " million years ago"
+            : period.value || "All time periods";
         document.getElementById("record-count").textContent = filteredData.length + " of " + countryData.length + " records shown";
         updateMapPoints(filteredData);
     }

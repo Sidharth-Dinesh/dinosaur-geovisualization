@@ -1,5 +1,5 @@
-﻿name,diet,lived_in,latitude,longitude,type,period_name,period_start,period_end,period_year,length_meters
-aardonyx,herbivorous,South Africa,-33.9249,-18.4241,sauropod,Early Jurassic,199,189,194,8
+name,diet,lived_in,latitude,longitude,type,period_name,period_start,period_end,period_year,length_meters
+aardonyx,herbivorous,South Africa,-33.9249,18.4241,sauropod,Early Jurassic,199,189,194,8
 abelisaurus,carnivorous,Argentina,-34.6037,-58.3816,large theropod,Late Cretaceous,74,70,72,9
 achelousaurus,herbivorous,USA,38.9072,-77.0369,ceratopsian,Late Cretaceous,83,70,77,6
 achillobator,carnivorous,Mongolia,47.8864,106.9057,large theropod,Late Cretaceous,99,84,92,5
@@ -52,7 +52,7 @@ brachytrachelopan,herbivorous,Argentina,-34.6037,-58.3816,sauropod,Mid Jurassic,
 buitreraptor,carnivorous,Argentina,-34.6037,-58.3816,small theropod,Late Cretaceous,99,90,95,1.3
 camarasaurus,herbivorous,USA,38.9072,-77.0369,sauropod,Late Jurassic,150,140,145,23
 camptosaurus,herbivorous,USA,38.9072,-77.0369,euornithopod,Late Jurassic,155,145,150,5
-carcharodontosaurus,carnivorous,South Africa,-33.9249,-18.4241,large theropod,Late Cretaceous,98,94,96,15
+carcharodontosaurus,carnivorous,South Africa,-33.9249,18.4241,large theropod,Late Cretaceous,98,94,96,15
 carnotaurus,carnivorous,Argentina,-34.6037,-58.3816,large theropod,Late Cretaceous,70,70,70,7.6
 caudipteryx,omnivorous,China,39.9042,116.4074,small theropod,Early Cretaceous,125,122,124,1
 cedarpelta,herbivorous,USA,38.9072,-77.0369,armoured dinosaur,Early Cretaceous,142,127,135,10
@@ -129,7 +129,7 @@ haplocanthosaurus,herbivorous,USA,38.9072,-77.0369,sauropod,Late Jurassic,154,14
 harpymimus,omnivorous,Mongolia,47.8864,106.9057,small theropod,Early Cretaceous,121,99,110,2
 herrerasaurus,carnivorous,Argentina,-34.6037,-58.3816,small theropod,Late Triassic,228,228,228,3
 hesperosaurus,herbivorous,USA,38.9072,-77.0369,armoured dinosaur,Late Jurassic,154,142,148,6
-heterodontosaurus,herbivorous,South Africa,-33.9249,-18.4241,euornithopod,Early Jurassic,205,205,205,1.2
+heterodontosaurus,herbivorous,South Africa,-33.9249,18.4241,euornithopod,Early Jurassic,205,205,205,1.2
 heyuannia,omnivorous,Mongolia,47.8864,106.9057,small theropod,Late Cretaceous,72,68,70,2
 homalocephale,herbivorous,Mongolia,47.8864,106.9057,euornithopod,Late Cretaceous,72,68,70,1.5
 huayangosaurus,herbivorous,China,39.9042,116.4074,armoured dinosaur,Mid Jurassic,170,160,165,4.5
@@ -162,7 +162,7 @@ lophorhothon,herbivorous,USA,38.9072,-77.0369,euornithopod,Late Cretaceous,84,71
 lophostropheus,carnivorous,France,48.8566,2.3522,large theropod,Early Jurassic,203,196,200,6.2
 lufengosaurus,herbivorous,China,39.9042,116.4074,sauropod,Early Jurassic,200,195,198,6
 lurdusaurus,herbivorous,Niger,13.5116,2.1254,euornithopod,Early Cretaceous,121,112,117,9
-lycorhinus,herbivorous,South Africa,-33.9249,-18.4241,euornithopod,Late Triassic,205,195,200,1.2
+lycorhinus,herbivorous,South Africa,-33.9249,18.4241,euornithopod,Late Triassic,205,195,200,1.2
 magyarosaurus,herbivorous,Romania,44.4268,26.1025,sauropod,Late Cretaceous,71,65,68,5
 maiasaura,herbivorous,USA,38.9072,-77.0369,euornithopod,Late Cretaceous,80,75,78,9
 majungasaurus,carnivorous,Madagascar,-18.8792,47.5079,large theropod,Late Cretaceous,84,71,78,6
@@ -174,7 +174,7 @@ masiakasaurus,carnivorous,Madagascar,-18.8792,47.5079,small theropod,Late Cretac
 massospondylus,omnivorous,Zimbabwe,-17.8216,31.0492,sauropod,Early Jurassic,208,204,206,4
 maxakalisaurus,herbivorous,Brazil,-15.7975,-47.8919,sauropod,Late Cretaceous,80,80,80,13
 megalosaurus,carnivorous,United Kingdom,51.5072,-0.1276,large theropod,Mid Jurassic,170,155,163,9
-melanorosaurus,omnivorous,South Africa,-33.9249,-18.4241,sauropod,Late Triassic,227,221,224,12
+melanorosaurus,omnivorous,South Africa,-33.9249,18.4241,sauropod,Late Triassic,227,221,224,12
 metriacanthosaurus,carnivorous,United Kingdom,51.5072,-0.1276,large theropod,Late Jurassic,159,154,157,8.2
 microceratus,herbivorous,Mongolia,47.8864,106.9057,ceratopsian,Late Cretaceous,86,66,76,0.5
 micropachycephalosaurus,herbivorous,China,39.9042,116.4074,ceratopsian,Late Cretaceous,84,71,78,0.6
@@ -195,7 +195,7 @@ noasaurus,carnivorous,Argentina,-34.6037,-58.3816,small theropod,Late Cretaceous
 nodosaurus,herbivorous,USA,38.9072,-77.0369,armoured dinosaur,Early Cretaceous,110,100,105,5
 nomingia,omnivorous,Mongolia,47.8864,106.9057,small theropod,Late Cretaceous,72,68,70,1.6
 nothronychus,omnivorous,USA,38.9072,-77.0369,large theropod,Late Cretaceous,94,89,92,5.3
-nqwebasaurus,carnivorous,South Africa,-33.9249,-18.4241,small theropod,Mid Jurassic,159,132,146,1
+nqwebasaurus,carnivorous,South Africa,-33.9249,18.4241,small theropod,Mid Jurassic,159,132,146,1
 omeisaurus,herbivorous,China,39.9042,116.4074,sauropod,Mid Jurassic,169,159,164,20
 opisthocoelicaudia,herbivorous,Mongolia,47.8864,106.9057,sauropod,Late Cretaceous,72,68,70,12
 ornitholestes,carnivorous,USA,38.9072,-77.0369,small theropod,Late Jurassic,150,144,147,2
