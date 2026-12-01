@@ -2,6 +2,8 @@
 
 Explore 309 dinosaur records on a world map and a geological timeline. The map uses present-day reference coordinates for the countries and regions named in the data. Multiple records can share a marker location.
 
+![Preview of the site](dinosaur-geovisualization-preview.gif)
+
 ## Open the atlas
 
 Clone or download the repository and open [index.html](index.html). The map data are bundled. An internet connection is needed to load D3.
